@@ -1,4 +1,5 @@
 -
+  type: proceedings
   title: "AoA Estimates for LPWAN Technologies: Indoor Experimental Analysis"
   authors:
     - Noori BniLam
@@ -12,6 +13,7 @@
   doi: https://doi.org/10.23919/EUCAP51087.2021.9411225
   pdf: /publications/pdf/BniLam2021_AoA_Estimates_for_LPWAN_Technologies_Indoor_Experimental_Analysis.pdf
 -
+  type: proceedings
   title: "Object Detection To Enable Autonomous Vessels On European Inland Waterways"
   authors:
     - Mattias Billast
@@ -32,6 +34,7 @@
   doi: https://doi.org/10.1109/IECON49645.2022.9969042
   pdf:
 -
+  type: proceedings
   title: "Safety Aware Autonomous Path Planning Using Model Predictive Reinforcement Learning for Inland Waterways"
   authors:
     - Astrid Vanneste
@@ -51,6 +54,7 @@
   doi: https://doi.org/10.1109/IECON49645.2022.9968678
   pdf:
 - 
+  type: proceedings
   title: "Rail Vehicle Detection Enabling Adaptive Device Free Crowd Size Estimation in Subway Stations"
   authors:
     - Robin Janssens
@@ -64,6 +68,7 @@
   doi: https://doi.org/10.1007/978-3-031-19945-5_26
   pdf:
 -
+  type: journal
   title: "Device-Free Crowd Size Estimation Using Wireless Sensing on Subway Platforms"
   authors:
     - Robin Janssens
@@ -79,6 +84,7 @@
   doi: https://doi.org/10.3390/app14209386
   pdf: /publications/pdf/applsci-14-09386.pdf
 -
+  type: journal
   title: "Dataset for Device-Free Wireless Sensing of Crowd Size in Public Transportation Environments"
   authors:
     - Robin Janssens
@@ -92,3 +98,31 @@
   url: https://www.mdpi.com/2306-5729/11/1/21
   doi: https://doi.org/10.3390/data11010021
   pdf: /publications/pdf/data-11-00021.pdf
+-
+  type: thesis
+  title: "Crowd Counting and Crowd Density Estimation in Urban and Public Transportation Environments"
+  authors:
+    - Robin Janssens
+  year: 2026
+  school: "University of Antwerp"
+  abstract: |
+    The growth of cities and their increasing population density, combined with the policy of attempting to nudge people towards the use of sustainable transportation options, leads to increasing pressure on existing infrastructure. This, along with the growing popularity of city events, creates the need to better monitor crowds in such environments.
+
+    Traditional crowd monitoring solutions use cameras or collect data from mobile devices. Increasing privacy awareness among the population and policy changes, such as the introduction of General Data Protection Regulation (GDPR), have prompted cities, companies, and event organizers to look for more privacy-friendly solutions to collect such data and insights.
+
+    This is where the use of Device-Free Wireless Sensing (DFWS) technology comes into play. Previous research by our research group has shown that signal attenuation of radio links in a Wireless Sensor Network (WSN) can be used to estimate crowd density in a large area. That research focused on the use of DFWS for crowd size estimation at large festival venues. Such environments have a rather homogeneous composition consisting solely or primarily of people. In this project, an attempt was made to examine other environments that could benefit from the same technology and the challenges associated with it, namely urban and public transport environments as mentioned earlier.
+
+    In Chapter 2, we position this work and the use of DFWS within the broader domain of crowd monitoring solutions. We also briefly discuss its history and its roots in Device-Free Localization (DFL). In Chapter 3, we discuss the implementation of DFWS as a sensing solution in detail. We explain how the measurement data is collected and how the ground truth data is gathered.
+
+    One of the problems encountered in this project is the disruption caused by rail vehicles to DFWS-based crowd size estimation in platform environments. To solve this, a new methodology has been devised, implemented, and validated. This methodology consists of two steps. The first step is detecting the presence of the vehicle causing the impact. This is discussed in detail in Chapter 4. Subsequently, two independent crowd size estimation models are trained, with and without the impact present as discussed in Chapter 5. When combining these models, we can switch between models when the impact is detected to maintain an accurate crowd size estimate.
+
+    Collecting ground truth data can be a challenge in some environments. A typical example of this is a shopping street. The elongated shape, combined with visual occlusions and the dynamic nature of the crowd, makes manual counting from an observation point very difficult and often results in only limited accuracy. To solve this, such environments are often divided into multiple small subzones, each of which must then be trained separately. This introduces more work during installation, as ground truth data needs to be collected in multiple zones. In Chapter 5, we therefore conducted an evaluation to determine to what extent we can use ground truth data from a single subzone to train the entire street using synthetic data derived from the count in the subzone.
+
+    The training of the machine learning models must be repeated for every environment in which the DFWS system is installed. In addition to the cost of the hardware itself, training based on manually collected data on-site is one of the largest induced costs when performing a new installation. A potential solution to this is to use a model that exhibits generalization capabilities, allowing it to be used in multiple environments. Chapter 4 proposes an extension of the model architecture that indicates the potential for generalizing the detection of rail vehicles.
+
+    Predicting future crowd densities is of great value within the domain of crowd management, as it allows for proactively addressing congestion before it negatively impacts crowd safety. In the context of this work, the implementation of two established forecasting methods was examined: an auto-regressive model and an additive regression model. An interesting application that emerged during development and evaluation was that combining real-time measurement data with the forecast allowed the detection of unexpected crowding conditions. Moreover, this can be done solely on the basis of measured Radio Frequency (RF) attenuation, without the need for training or manual people counts. This is an application of DFWS technology that does not require manual training. Forecasting research is discussed in Chapter 6.
+
+    This thesis establishes that the DFWS method is much more broadly applicable for crowd size estimation than previous works have demonstrated. The DFWS monitoring method can be deployed very efficiently and widely within public transport environments, and various approaches have been introduced that offer the potential to further optimize the training of machine learning models used for crowd size estimation and rail vehicle detection.
+  url: https://hdl.handle.net/10067/2278350151162165141
+  doi: https://doi.org/10.63028/10067/2278350151162165141
+  pdf: /publications/pdf/Phd_Thesis_Robin_Janssens.pdf

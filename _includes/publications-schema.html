@@ -2,13 +2,14 @@
 Structured data for the publication list, generated from the same _data/publications.yml the
 cards are rendered from, so the two cannot drift apart.
 
-One @graph of ScholarlyArticle nodes rather than a script per paper: fewer blocks, and it keeps
+One @graph of ScholarlyArticle nodes (Thesis for entries with `type: thesis`) rather than a script per paper: fewer blocks, and it keeps
 the whole bibliography as a single addressable set. Every value goes through `jsonify`, which
 escapes quotes and newlines — abstracts contain both.
 
 Journal/volume/issue use the schema.org nesting convention:
   PublicationIssue -> PublicationVolume -> Periodical
-Papers with no volume (the conference proceedings here) fall back to the Periodical alone.
+Journal papers with no volume fall back to the Periodical alone. Entries with
+`type: proceedings` are part of a Book instead: a proceedings volume is not a periodical.
 {%- endcomment -%}
 {%- comment -%}
 Takes the already-sorted list so the graph matches the order of the rendered cards;
@@ -21,7 +22,7 @@ falls back to the raw data file if included without the parameter.
   "@graph": [
 {%- for publication in publications %}
     {
-      "@type": "ScholarlyArticle",
+      "@type": {% if publication.type == "thesis" %}"Thesis"{% else %}"ScholarlyArticle"{% endif %},
       "headline": {{ publication.title | jsonify }},
       "name": {{ publication.title | jsonify }},
       "author": [
@@ -33,9 +34,15 @@ falls back to the raw data file if included without the parameter.
       {%- comment %} Quoted: datePublished is an ISO 8601 Date, not a number {% endcomment %}
       "datePublished": "{{ publication.year }}",
       {%- endif %}
+      {%- if publication.school and publication.school != "" %}
+      "publisher": { "@type": "CollegeOrUniversity", "name": {{ publication.school | jsonify }} },
+      {%- endif %}
       {%- if publication.journal and publication.journal != "" %}
       "isPartOf": {
-        {%- if publication.volume and publication.volume != "" %}
+        {%- if publication.type == "proceedings" %}
+        "@type": "Book",
+        "name": {{ publication.journal | jsonify }}
+        {%- elsif publication.volume and publication.volume != "" %}
         "@type": "PublicationIssue",
         {%- if publication.number and publication.number != "" %}
         "issueNumber": {{ publication.number | jsonify }},

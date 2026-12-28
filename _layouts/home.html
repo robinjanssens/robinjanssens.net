@@ -76,13 +76,20 @@
                 {{ author }}{% if forloop.last == false %}, {% endif %}
                 {% endfor %}
               </p>
-              <p class="journal">{{ publication.year }}, {{ publication.journal }}{% if publication.volume %}, {{ publication.volume }}{% endif %}{% if publication.number %}, {{ publication.number }}{% endif %}</p>
+              <p class="journal">{{ publication.year }}{% if publication.type == "thesis" %}, PhD Thesis{% endif %}{% if publication.school and publication.school != "" %}, {{ publication.school }}{% endif %}{% if publication.journal and publication.journal != "" %}, {{ publication.journal }}{% endif %}{% if publication.volume %}, {{ publication.volume }}{% endif %}{% if publication.number %}, {{ publication.number }}{% endif %}</p>
 
               {% if publication.abstract and publication.abstract != "" %}
               <div>
                 <button class="btn btn-link" data-bs-toggle="collapse" data-bs-target="#collapseAbstract{{ forloop.index0 }}" aria-controls="collapseAbstract{{ forloop.index0 }}" aria-expanded="false"><svg class="chevron" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg> Read abstract</button>
                 <div class="collapse" id="collapseAbstract{{ forloop.index0 }}">
-                    <p>{{ publication.abstract }}</p>
+                    {%- comment -%} One <p> per paragraph: multiline abstracts separate them with blank lines {%- endcomment -%}
+                    {%- assign paragraphs = publication.abstract | newline_to_br | split: "<br />" -%}
+                    {%- for paragraph in paragraphs -%}
+                    {%- assign text = paragraph | strip -%}
+                    {%- if text != "" %}
+                    <p>{{ text }}</p>
+                    {%- endif -%}
+                    {%- endfor %}
                 </div>
               </div>
               {% endif %}
