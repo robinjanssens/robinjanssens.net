@@ -2,7 +2,7 @@
   title: "3D Printing"
   image:
     url: "/assets/images/3dprinter.jpg"  # .avif and .webp siblings are served first, see CLAUDE.md
-    alt: "My 3D printer"
+    alt: "Self-built 3D printer with a black frame, threaded rods and exposed wiring"
     width: 800
     height: 800
   description: "During the rise of DIY 3D printing in the maker community, designed and assembled a Graber i3-based 3D printer from scratch, including a custom laser-cut frame and firmware configuration, tackling challenges in mechanical and electrical systems design."
@@ -13,7 +13,7 @@
   title: "Mealworms"
   image:
     url: "/assets/images/mealworms.jpg"
-    alt: "My mealworms"
+    alt: "Close-up of mealworm larvae and adult black beetles"
     width: 800
     height: 800
   description: "Designed controlled breeding experiments to evaluate the feasibility of mealworm cultivation as a sustainable food source, following European regulatory approval for insect consumption. Performed an empirical study to compare setups and assess yield and labor costs."
@@ -24,10 +24,32 @@
   title: "Web Development"
   image:
     url: "/assets/images/website.jpg"
-    alt: "My Website"
+    alt: "The name Robin Janssens in blue stencil lettering between an opening and a closing HTML tag"
     width: 800
     height: 800
-  description: "Built and maintain this website using static generation with a responsive Bootstrap frontend, deployed on a self-managed, datacenter-hosted, Linux environment, giving me control over the full stack from markup to infrastructure."
+  description: "Built and maintain this website using static generation with a responsive Bootstrap frontend, deployed on a self-managed, datacenter-hosted, Linux environment, with control over the full stack from markup to infrastructure."
+  # button:
+  #   href: ""
+  #   label: ""
+-
+  title: "PCB Design"
+  image:
+    url: "/assets/images/pcb-design.jpg"
+    alt: "Black circuit board with a pressure sensor connected to an air tube, a voltage regulator module and green screw terminals"
+    width: 800
+    height: 800
+  description: "Designed and built custom electronic instrumentation, from initial idea to working device. Covered the full process: requirements, circuit design, printed circuit board (PCB) layout, assembly, and testing."
+  # button:
+  #   href: ""
+  #   label: ""
+-
+  title: "IoT Localization"
+  image:
+    url: "/assets/images/iot-localization.jpg"
+    alt: "Linear array of four antennas mounted on a rooftop ledge, overlooking trees and a city skyline"
+    width: 800
+    height: 800
+  description: "Researched angle of arrival (AoA) estimation for sub-GHz IoT systems. Using an antenna array, a gateway can determine the direction of an incoming signal, and combining the directions from multiple gateways makes it possible to locate the transmitter."
   # button:
   #   href: ""
   #   label: ""
