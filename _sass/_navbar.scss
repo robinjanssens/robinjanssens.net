@@ -1,9 +1,8 @@
-@use 'sass:color';
 @use 'variables';
 
 $navbar-bg-color: #ffffff;  // white
 $navbar-text-color: variables.$vibrant-blue;
-$navbar-hover-color: color.adjust($navbar-text-color, $lightness: 35%);
+$navbar-hover-color: variables.$vibrant-blue-dark;
 $navbar-tagline-color: #757575;
 $navbar-tagline-gap: 0.5em;  // Space on each side of the dash, relative to the tagline font-size
 
@@ -31,6 +30,22 @@ $navbar-tagline-gap: 0.5em;  // Space on each side of the dash, relative to the 
   .navbar-brand.active,
   .navbar-brand:hover {
     color: $navbar-hover-color;
+  }
+  /* The darker blue alone is a subtle cue, so underline as well */
+  .nav-link:hover,
+  .navbar-brand:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.3em;
+  }
+  .navbar-nav .nav-link:active, /* .navbar-nav: needed to outrank the .nav-item:hover rule above */
+  .navbar-brand:active {
+    color: variables.$vibrant-blue-darker;
+  }
+  .nav-link:focus-visible,
+  .navbar-brand:focus-visible {
+    @include variables.focus-ring;
+    border-radius: 4px;
   }
   /* change font of brand */
   .navbar-brand {
@@ -74,5 +89,15 @@ $navbar-tagline-gap: 0.5em;  // Space on each side of the dash, relative to the 
   .navbar-toggler {
     color: $navbar-text-color;
     border-color: transparent; /* Removes Bootstrap 5 default visible border */
+
+    &:hover {
+      color: $navbar-hover-color;
+    }
+    &:focus {
+      box-shadow: none; /* Bootstrap also draws its ring after a mouse click */
+    }
+    &:focus-visible {
+      @include variables.focus-ring;
+    }
   }
 }

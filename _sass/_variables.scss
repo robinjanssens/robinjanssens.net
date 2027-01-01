@@ -1,3 +1,16 @@
+@use 'sass:color';
+
 $vibrant-blue: #0022ee;
+$vibrant-blue-dark: color.adjust($vibrant-blue, $lightness: -12%);   // hover
+$vibrant-blue-darker: color.adjust($vibrant-blue, $lightness: -22%); // pressed
 $text-color: #303030;
 $light-text-color: #707070;
+
+/* Keyboard focus ring. An outline rather than Bootstrap's translucent box-shadow: it has full
+   contrast, and unlike a shadow it survives Windows high-contrast mode. The offset leaves a gap,
+   so the ring also stands out around a button filled with the same blue. */
+@mixin focus-ring {
+  outline: 3px solid $vibrant-blue;
+  outline-offset: 2px;
+  box-shadow: none;
+}
